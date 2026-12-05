@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race Routes</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Race Routes</h1>
+  <span class="tag">Race courses for the treadmill</span>
+  <div class="conn"><span id="conn" class="row"></span><button id="setupBtn" class="toggle">Treadmill and units</button></div>
+</header>
+<div class="layout">
+  <aside class="side">
+    <section class="card">
+      <h2>Routes</h2>
+      <ul class="routes" id="routes"></ul>
+    </section>
+    <section class="card">
+      <h2>Add a route</h2>
+      <label class="lbl" for="url">Link to a GPX or KML file, a Google My Maps map, or a page that embeds one</label>
+      <div class="row">
+        <input id="url" type="url" placeholder="https://…" autocomplete="off">
+        <button id="importUrl">Import</button>
+      </div>
+      <label class="lbl" for="file">Or a file from this computer (GPX, KML, KMZ)</label>
+      <input id="file" type="file" accept=".gpx,.kml,.kmz,application/gpx+xml,application/vnd.google-earth.kml+xml">
+      <div id="importMsg" class="msg"></div>
+      <div id="chooser"></div>
+    </section>
+    <section class="card">
+      <h2>iFIT</h2>
+      <div id="ifit"></div>
+    </section>
+  </aside>
+  <main class="main" id="main">
+    <section class="card" id="setup" hidden></section>
+    <div class="empty" id="empty">Add a route on the left, or pick one you have already imported.</div>
+    <div id="route" hidden>
+      <div class="card head">
+        <input id="name" class="name" aria-label="Route name">
+        <div class="stats" id="stats"></div>
+        <div class="row gap">
+          <button id="sendFull" class="primary">Send full route to iFIT</button>
+          <span id="fullStatus" class="status"></span>
+          <span class="spacer"></span>
+          <button id="delRoute" class="quiet danger">Delete route</button>
+        </div>
+      </div>
+      <div class="card nopad">
+        <div class="maptools row gap">
+          <span class="hint" id="editHint"></span>
+          <span class="spacer"></span>
+          <button id="editUndo" hidden>Undo</button>
+          <button id="editDel" class="danger" hidden>Delete point</button>
+          <button id="editCancel" hidden>Cancel</button>
+          <button id="editSave" class="primary" hidden>Save path</button>
+          <button id="editPath">Edit path</button>
+        </div>
+        <div id="map"></div>
+      </div>
+      <div class="card">
+        <div class="row gap">
+          <h2>Elevation</h2>
+          <span class="hint" id="chartHint"></span>
+          <span class="spacer"></span>
+          <button id="splitMode" class="toggle">Split at a point</button>
+        </div>
+        <div class="chartwrap"><canvas id="chart"></canvas><div id="tip" class="tip" hidden></div></div>
+      </div>
+      <div class="card">
+        <div class="row gap">
+          <h2>Stages</h2>
+          <span class="spacer"></span>
+          <input id="evenN" type="number" min="2" max="40" value="4" class="num" aria-label="Number of equal stages">
+          <button id="even">Split evenly</button>
+          <button id="addSeg">Add stage</button>
+          <button id="sendAll" class="primary">Send all stages</button>
+        </div>
+        <div id="segs"></div>
+      </div>
+      <div class="card">
+        <div class="row gap">
+          <h2>Bridges</h2>
+          <span class="hint">Terrain data reads the ground or water under a bridge, so each one needs correcting.</span>
+          <span class="spacer"></span>
+          <button id="findBridges">Find bridges</button>
+          <button id="addBridge">Add bridge</button>
+        </div>
+        <div id="bridges"></div>
+      </div>
+      <div class="card">
+        <h2>Settings for this route</h2>
+        <div class="settings" id="settings"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

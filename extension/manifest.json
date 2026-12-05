@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Race Routes connector",
+  "version": "1.0",
+  "description": "Connects your signed-in iFIT tab to the Race Routes app running on this computer, so routes you send are uploaded without clicking a bookmark.",
+  "content_scripts": [
+    {
+      "matches": ["https://app.ifit.com/*"],
+      "js": ["connect.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
