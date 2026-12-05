@@ -737,13 +737,13 @@ def serve(port=8765, open_browser=False):
     try:
         httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     except OSError:
-        print(f"Port {port} is already in use. Race Routes may already be running: {url}")
+        print(f"Port {port} is already in use. i-FIT Routes may already be running: {url}")
         if open_browser:
             import webbrowser
             webbrowser.open(url)
         return
     httpd.daemon_threads = True
-    print(f"Race Routes is running at {url}  (Ctrl+C to stop)")
+    print(f"i-FIT Routes is running at {url}  (Ctrl+C to stop)")
     if open_browser:
         import webbrowser
         threading.Timer(0.6, webbrowser.open, args=(url,)).start()

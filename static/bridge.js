@@ -1,7 +1,7 @@
-/* Race Routes <-> iFIT bridge.
+/* i-FIT Routes <-> iFIT bridge.
  *
  * Runs inside the user's own logged-in app.ifit.com tab (loaded by the
- * "Connect iFIT" bookmark). It collects queued workouts from the local Race
+ * "Connect iFIT" bookmark). It collects queued workouts from the local i-FIT
  * Routes app and creates them in the user's iFIT account using the session the
  * tab already has. The iFIT login never leaves this tab: nothing here sends the
  * token anywhere except to iFIT's own servers.
@@ -25,7 +25,7 @@
   const head = document.createElement('div');
   head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-weight:600;';
   const title = document.createElement('span');
-  title.textContent = 'Race Routes';
+  title.textContent = 'i-FIT Routes';
   const close = document.createElement('button');
   close.textContent = 'Disconnect';
   close.style.cssText = 'background:none;border:1px solid #47606f;color:#cfdde4;border-radius:6px;' +
@@ -128,7 +128,7 @@
           user = null;
         } else {
           misses += 1;
-          say(misses > 2 ? 'Cannot reach the Race Routes app. Is it still running on this computer?' : 'Connecting…', misses > 2);
+          say(misses > 2 ? 'Cannot reach the i-FIT Routes app. Is it still running on this computer?' : 'Connecting…', misses > 2);
         }
       }
       await new Promise((r) => setTimeout(r, 2500));

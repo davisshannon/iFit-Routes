@@ -1,6 +1,6 @@
-# Race Routes
+# iFit-Routes
 
-A local app for putting race courses on an iFIT treadmill (NordicTrack, ProForm and
+**i-FIT Routes** is a local app for putting race courses on an iFIT treadmill (NordicTrack, ProForm and
 others). It imports a course line, works out the incline profile, lets you cut the
 course into stages, and sends each one to your iFIT account as a map workout.
 

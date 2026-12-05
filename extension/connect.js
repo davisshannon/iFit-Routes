@@ -1,7 +1,7 @@
-/* Race Routes connector.
+/* i-FIT Routes connector.
  *
  * Does what the "Connect iFIT" bookmark does, without the click: on app.ifit.com
- * it loads the bridge script from the Race Routes app on this computer. If the
+ * it loads the bridge script from the i-FIT Routes app on this computer. If the
  * app is not running, nothing happens and it looks again every 20 seconds.
  * It talks only to 127.0.0.1; see static/bridge.js for what the bridge does.
  */
