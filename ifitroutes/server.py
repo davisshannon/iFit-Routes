@@ -503,7 +503,7 @@ def status():
 # ------------------------------------------------------------------ http ----
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "RaceRoutes/1.0"
+    server_version = "iFitRoutes/1.0"
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt, *args):

@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from raceroutes import bridges, elevation, geo, parse, profile
+from ifitroutes import bridges, elevation, geo, parse, profile
 
 GPX = b"""<?xml version="1.0"?>
 <gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Loop</name><trkseg>
@@ -134,7 +134,7 @@ if __name__ == "__main__":
 
 class EditTests(unittest.TestCase):
     def _route(self, source="terrain"):
-        from raceroutes import elevation, geo
+        from ifitroutes import elevation, geo
         line = [[144.0 + k * 0.001, -37.0] for k in range(41)]      # ~89 m apart, ~3.5 km
         total = geo.cumulative(line)[-1]
         ds = elevation.sample_distances(total)
@@ -145,7 +145,7 @@ class EditTests(unittest.TestCase):
                 "bridges": [{"name": "Br", "start": 2000.0, "end": 2400.0, "crest_elev": 130.0, "crest_at": 2200.0}]}
 
     def test_unchanged_line_needs_no_lookup(self):
-        from raceroutes import edit
+        from ifitroutes import edit
         r = self._route()
         calls = []
         f, notes = edit.apply(r, [p[:] for p in r["line"]], fetch=lambda pts: calls.append(pts))
@@ -155,7 +155,7 @@ class EditTests(unittest.TestCase):
         self.assertEqual([(s["start"], s["end"]) for s in f["segments"]], [(0.0, 1000.0), (1000.0, f["total"])])
 
     def test_moved_point_only_looks_up_its_neighbourhood(self):
-        from raceroutes import edit
+        from ifitroutes import edit
         r = self._route()
         new = [p[:] for p in r["line"]]
         new[20][1] = -37.001                      # ~111 m sideways
@@ -174,7 +174,7 @@ class EditTests(unittest.TestCase):
         self.assertEqual(f["segments"][0]["uploads"], [{"ifit_id": "x"}])
 
     def test_recorded_elevation_is_tied_in_at_both_ends(self):
-        from raceroutes import edit
+        from ifitroutes import edit
         r = self._route("file")
         new = [p[:] for p in r["line"]]
         new[20][1] = -37.001
@@ -185,7 +185,7 @@ class EditTests(unittest.TestCase):
         self.assertEqual(f["file_elev"], f["elev"])
 
     def test_trimming_the_start_shifts_and_drops(self):
-        from raceroutes import edit
+        from ifitroutes import edit
         r = self._route()
         f, notes = edit.apply(r, [p[:] for p in r["line"][11:]], fetch=lambda pts: self.fail("no lookup"))
         self.assertEqual(notes["dropped_stages"], ["A"])
@@ -194,7 +194,7 @@ class EditTests(unittest.TestCase):
         self.assertAlmostEqual(f["elev"]["z"][0], 100.0 + (r["total"] - f["total"]) / 100, delta=0.6)
 
     def test_failed_lookup_ramps_across(self):
-        from raceroutes import edit
+        from ifitroutes import edit
         r = self._route()
         new = [p[:] for p in r["line"]]
         new[20][1] = -37.001
@@ -206,7 +206,7 @@ class EditTests(unittest.TestCase):
         self.assertTrue(all(v is not None for v in f["elev"]["z"]))
 
     def test_clean_line_rejects_rubbish(self):
-        from raceroutes import edit
+        from ifitroutes import edit
         for bad in ([], [[0, 0]], [[0, 0], [0, "x"]], [[0, 0], [0, 0.0001]], [[0, 0], [0, 95]]):
             with self.assertRaises(ValueError):
                 edit.clean_line(bad)
@@ -214,18 +214,18 @@ class EditTests(unittest.TestCase):
 
 class TreadmillTests(unittest.TestCase):
     def tearDown(self):
-        from raceroutes import profile
+        from ifitroutes import profile
         profile.set_treadmill({})
 
     def test_routes_start_from_the_treadmill_and_stay_inside_it(self):
-        from raceroutes import profile
+        from ifitroutes import profile
         profile.set_treadmill({"min_incline": 0, "max_incline": 10, "speed_kph": 8, "max_speed_kph": 16})
         self.assertEqual(profile.settings_of({})["speed_kph"], 8.0)
         s = profile.settings_of({"settings": {"min_incline": -3, "max_incline": 15, "speed_kph": 20}})
         self.assertEqual((s["min_incline"], s["max_incline"], s["speed_kph"]), (0.0, 10.0, 16.0))
 
     def test_bad_treadmill_values_fall_back(self):
-        from raceroutes import profile
+        from ifitroutes import profile
         t = profile.clean_treadmill({"min_incline": "x", "max_incline": 99, "speed_kph": True, "junk": 1})
         self.assertEqual((t["min_incline"], t["max_incline"], t["speed_kph"]), (-3.0, 40.0, 3.0))
         self.assertNotIn("junk", t)

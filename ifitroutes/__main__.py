@@ -1,11 +1,11 @@
-"""Start the app:  python -m raceroutes [--port 8765] [--no-browser]"""
+"""Start the app:  python -m ifitroutes [--port 8765] [--no-browser]"""
 import argparse
 
 from .server import serve
 
 
 def main():
-    ap = argparse.ArgumentParser(prog="raceroutes", description="Race courses for an iFIT treadmill.")
+    ap = argparse.ArgumentParser(prog="ifitroutes", description="Race courses for an iFIT treadmill.")
     ap.add_argument("port_pos", nargs="?", type=int, help=argparse.SUPPRESS)
     ap.add_argument("--port", type=int, default=8765, help="port to listen on (default 8765)")
     ap.add_argument("--no-browser", action="store_true", help="do not open the app in a browser")

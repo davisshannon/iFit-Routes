@@ -12,7 +12,7 @@ import urllib.request
 from . import geo
 
 OVERPASS = "https://overpass-api.de/api/interpreter"
-UA = "race-route-builder/1.0"
+UA = "ifit-routes/1.0"
 
 
 def _fetch_bridge_ways(line):

@@ -7,10 +7,10 @@
  */
 (() => {
   const BASE = 'http://127.0.0.1:8765';
-  if (window.__raceRoutesConnector) return;
-  window.__raceRoutesConnector = true;
+  if (window.__ifitRoutesConnector) return;
+  window.__ifitRoutesConnector = true;
   const attempt = () => {
-    if (window.__raceRoutesBridge) return;
+    if (window.__ifitRoutesBridge) return;
     const s = document.createElement('script');
     s.src = BASE + '/bridge.js?' + Date.now();
     s.onerror = () => { s.remove(); setTimeout(attempt, 20000); };

@@ -9,7 +9,7 @@
 (() => {
   if (location.origin !== 'https://app.ifit.com') return;
   const BASE = new URL(document.currentScript.src).origin;
-  if (window.__raceRoutesBridge) { window.__raceRoutesBridge.flash(); return; }
+  if (window.__ifitRoutesBridge) { window.__ifitRoutesBridge.flash(); return; }
 
   const GATEWAY = 'https://gateway.ifit.com/lycan/v1/workouts';
   const ME = 'https://user-service.svc.ifit.com/v1/me';
@@ -36,8 +36,8 @@
   box.append(head, msg);
   document.body.appendChild(box);
   const say = (t, bad) => { msg.textContent = t; msg.style.color = bad ? '#ffb4a8' : '#cfdde4'; };
-  close.onclick = () => { stopped = true; box.remove(); delete window.__raceRoutesBridge; };
-  window.__raceRoutesBridge = {
+  close.onclick = () => { stopped = true; box.remove(); delete window.__ifitRoutesBridge; };
+  window.__ifitRoutesBridge = {
     flash() { box.style.outline = '2px solid #7fd4ff'; setTimeout(() => { box.style.outline = ''; }, 900); },
   };
 

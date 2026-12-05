@@ -7,7 +7,7 @@ from . import geo
 
 SAMPLE_STEP = 50.0   # metres between elevation samples
 API = "https://api.opentopodata.org/v1/"
-UA = "race-route-builder/1.0"
+UA = "ifit-routes/1.0"
 
 
 def sample_distances(total):

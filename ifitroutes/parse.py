@@ -9,7 +9,7 @@ import zipfile
 from . import geo
 
 MAX_BYTES = 30 * 1024 * 1024
-UA = "race-route-builder/1.0"
+UA = "ifit-routes/1.0"
 
 
 class ImportError_(Exception):

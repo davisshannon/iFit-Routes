@@ -19,7 +19,7 @@ You need Python 3.9 or newer (nothing else to install) and Chrome or Edge.
 |---|---|
 | macOS / Linux | `./run.sh` |
 | Windows | double-click `run.bat` |
-| Anywhere | `python -m raceroutes` (from this folder) |
+| Anywhere | `python -m ifitroutes` (from this folder) |
 
 The app opens in your browser at http://127.0.0.1:8765/. Stop it with Ctrl+C.
 Options: `--port 9000`, `--no-browser`. (The iFIT connector expects the default port.)
@@ -89,7 +89,7 @@ profile once iFIT is connected. Change any of it later under "Treadmill and unit
 
 ## Layout
 
-- `raceroutes/` – server, importers, elevation and incline maths
+- `ifitroutes/` – server, importers, elevation and incline maths
 - `static/` – the page, and `bridge.js` which runs in the iFIT tab
 - `extension/` – the optional connector that loads `bridge.js` by itself
 - `data/` – your routes (one JSON file each); not needed by the code
